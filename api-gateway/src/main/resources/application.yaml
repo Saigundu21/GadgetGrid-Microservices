@@ -1,0 +1,28 @@
+server:
+  port: 8085
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      server:
+        webmvc:
+          routes:
+            - id: auth-service
+              uri: lb://auth-service
+              predicates:
+                - Path=/api/auth/**
+            - id: product-catalog-service
+              uri: lb://product-catalog-service
+              predicates:
+                - Path=/api/products/**
+
+
+security:
+  jwt:
+    secret: ${JWT_SECRET:a3f8c2e19b4d70658f1a2c3e4b5d6f708192a3b4c5d6e7f8091a2b3c4d5e6f70}
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
