@@ -8,12 +8,16 @@ import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
+import jakarta.servlet.http.HttpServletRequestWrapper;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
+import java.util.List;
 
 import javax.crypto.SecretKey;
 import java.io.IOException;
+import java.util.Collections;
+import java.util.Enumeration;
 
 @Component
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
@@ -48,17 +52,46 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         }
 
         String token = authorizationHeader.substring(BEARER_PREFIX.length());
+        String userId;
         try {
-            Jwts.parser()
+            userId = Jwts.parser()
                     .verifyWith(key)
                     .build()
-                    .parseSignedClaims(token);
+                    .parseSignedClaims(token)
+                    .getPayload()
+                    .getSubject();
         } catch (JwtException | IllegalArgumentException exception) {
             unauthorized(response);
             return;
         }
 
-        filterChain.doFilter(request, response);
+        filterChain.doFilter(new HttpServletRequestWrapper(request) {
+            @Override
+            public String getHeader(String name) {
+                if ("X-User-Id".equalsIgnoreCase(name)) {
+                    return userId;
+                }
+                return super.getHeader(name);
+            }
+
+            @Override
+            public Enumeration<String> getHeaders(String name) {
+                if ("X-User-Id".equalsIgnoreCase(name)) {
+                    return Collections.enumeration(Collections.singletonList(userId));
+                }
+                return super.getHeaders(name);
+            }
+            @Override
+            public Enumeration<String> getHeaderNames() {
+                List<String> names = Collections.list(super.getHeaderNames());
+                if (names.stream().noneMatch("X-User-Id"::equalsIgnoreCase)) {
+                    names.add("X-User-Id");
+                }
+                return Collections.enumeration(names);
+            }
+
+
+        }, response);
     }
 
     private void unauthorized(HttpServletResponse response) throws IOException {

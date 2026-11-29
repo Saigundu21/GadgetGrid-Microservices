@@ -17,6 +17,14 @@ spring:
               uri: lb://product-catalog-service
               predicates:
                 - Path=/api/products/**
+            - id: order-service-cart
+              uri: lb://order-service
+              predicates:
+                - Path=/api/cart/**
+            - id: order-service-orders
+              uri: lb://order-service
+              predicates:
+                - Path=/api/orders/**
 
 
 security:
