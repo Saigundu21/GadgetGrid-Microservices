@@ -17,6 +17,7 @@ jobs:
           - auth-service
           - product-catalog-service
           - order-service
+          - payment-service
           - api-gateway
 
     steps:
