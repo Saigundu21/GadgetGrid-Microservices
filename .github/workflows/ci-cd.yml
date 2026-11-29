@@ -17,6 +17,7 @@ jobs:
           - auth-service
           - product-catalog-service
           - order-service
+          - payment-service
           - api-gateway
 
     steps:
@@ -32,4 +33,4 @@ jobs:
 
       - name: Build and Test ${{ matrix.service }}
         working-directory: ./${{ matrix.service }}
-        run: mvn -B clean test
+        run: mvn -B -U clean test
