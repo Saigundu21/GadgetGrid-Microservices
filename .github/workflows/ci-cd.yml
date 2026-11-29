@@ -33,4 +33,4 @@ jobs:
 
       - name: Build and Test ${{ matrix.service }}
         working-directory: ./${{ matrix.service }}
-        run: mvn -B clean test
+        run: mvn -B -U clean test
