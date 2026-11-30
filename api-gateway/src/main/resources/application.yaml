@@ -9,6 +9,30 @@ spring:
       server:
         webmvc:
           routes:
+            - id: auth-service-openapi
+              uri: lb://auth-service
+              predicates:
+                - Path=/auth/v3/api-docs
+              filters:
+                - StripPrefix=1
+            - id: product-catalog-service-openapi
+              uri: lb://product-catalog-service
+              predicates:
+                - Path=/products/v3/api-docs
+              filters:
+                - StripPrefix=1
+            - id: order-service-openapi
+              uri: lb://order-service
+              predicates:
+                - Path=/orders/v3/api-docs
+              filters:
+                - StripPrefix=1
+            - id: payment-service-openapi
+              uri: lb://payment-service
+              predicates:
+                - Path=/payments/v3/api-docs
+              filters:
+                - StripPrefix=1
             - id: auth-service
               uri: lb://auth-service
               predicates:
@@ -30,6 +54,18 @@ spring:
               predicates:
                 - Path=/api/payments/**
 
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+    urls:
+      - name: Auth Service
+        url: /auth/v3/api-docs
+      - name: Product Catalog Service
+        url: /products/v3/api-docs
+      - name: Order Service
+        url: /orders/v3/api-docs
+      - name: Payment Service
+        url: /payments/v3/api-docs
 
 security:
   jwt:

@@ -1,0 +1,364 @@
+{
+  "auth": {
+    "type": "basic"
+  },
+  "info": {
+    "_collection_link": "https://go.postman.co/collection/60647033-1f3c8199-da10-4b3e-a3aa-d8fab5b8b822?source=collection_link",
+    "_exporter_id": "60647033",
+    "_postman_id": "1f3c8199-da10-4b3e-a3aa-d8fab5b8b822",
+    "name": "Gadgetgrid microservices",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "register",
+      "request": {
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\r\n    \"username\" : \"jack\",\r\n    \"email\" : \"jack@gadgetgrid.com\",\r\n    \"password\" : \"Password@123\"\r\n}"
+        },
+        "header": [],
+        "method": "POST",
+        "url": {
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "register"
+          ],
+          "port": "8085",
+          "protocol": "http",
+          "raw": "http://localhost:8085/api/auth/register"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Login",
+      "request": {
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\r\n     \"email\" : \"jack@gadgetgrid.com\",\r\n    \"password\" : \"Password@123\"\r\n}"
+        },
+        "header": [],
+        "method": "POST",
+        "url": {
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "api",
+            "auth",
+            "login"
+          ],
+          "port": "8085",
+          "protocol": "http",
+          "raw": "http://localhost:8085/api/auth/login"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "create product",
+      "request": {
+        "auth": {
+          "bearer": [
+            {
+              "key": "token",
+              "type": "string",
+              "value": "{{json_web_token_0rej}}"
+            }
+          ],
+          "type": "bearer"
+        },
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\r\n   \r\n  \"name\": \"one plus 9R\",\r\n  \"brand\": \"one plus\",\r\n  \"category\": \"Mobile\",\r\n  \"description\": \"Advanced smart phone\",\r\n  \"price\": 25000.00,\r\n  \"stockQuantity\": 12,\r\n  \"specs\": \"12GB RAM, 256GB\" \r\n}"
+        },
+        "header": [],
+        "method": "POST",
+        "url": {
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "api",
+            "products"
+          ],
+          "port": "8085",
+          "protocol": "http",
+          "raw": "http://localhost:8085/api/products"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET products",
+      "request": {
+        "auth": {
+          "bearer": [
+            {
+              "key": "token",
+              "type": "string",
+              "value": "{{vault:auth_secret_11ey}}"
+            }
+          ],
+          "type": "bearer"
+        },
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "api",
+            "products"
+          ],
+          "port": "8085",
+          "protocol": "http",
+          "raw": "http://localhost:8085/api/products"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create orders",
+      "request": {
+        "auth": {
+          "bearer": [
+            {
+              "key": "token",
+              "type": "string",
+              "value": "{{json_web_token_10vc}}"
+            }
+          ],
+          "type": "bearer"
+        },
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\r\n    \"productId\" : 1,\r\n    \"quantity\" : 4\r\n}"
+        },
+        "header": [],
+        "method": "POST",
+        "url": {
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "api",
+            "cart",
+            "add"
+          ],
+          "port": "8085",
+          "protocol": "http",
+          "raw": "http://localhost:8085/api/cart/add"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET orders",
+      "request": {
+        "auth": {
+          "bearer": [
+            {
+              "key": "token",
+              "type": "string",
+              "value": "{{json_web_token_10vc}}"
+            }
+          ],
+          "type": "bearer"
+        },
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "api",
+            "cart"
+          ],
+          "port": "8085",
+          "protocol": "http",
+          "raw": "http://localhost:8085/api/cart"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Place orders",
+      "request": {
+        "auth": {
+          "bearer": [
+            {
+              "key": "token",
+              "type": "string",
+              "value": "{{json_web_token_10vc}}"
+            }
+          ],
+          "type": "bearer"
+        },
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": ""
+        },
+        "header": [],
+        "method": "POST",
+        "url": {
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "api",
+            "orders",
+            "place"
+          ],
+          "port": "8085",
+          "protocol": "http",
+          "raw": "http://localhost:8085/api/orders/place"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Process payments",
+      "request": {
+        "auth": {
+          "bearer": [
+            {
+              "key": "token",
+              "type": "string",
+              "value": "{{json_web_token_10vc}}"
+            }
+          ],
+          "type": "bearer"
+        },
+        "body": {
+          "mode": "raw",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          },
+          "raw": "{\r\n     \"orderId\" : 2,\r\n    \"paymentMethod\" : \"UPI\"\r\n}"
+        },
+        "header": [],
+        "method": "POST",
+        "url": {
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "api",
+            "payments",
+            "process"
+          ],
+          "port": "8085",
+          "protocol": "http",
+          "raw": "http://localhost:8085/api/payments/process"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Orders placed",
+      "request": {
+        "auth": {
+          "bearer": [
+            {
+              "key": "token",
+              "type": "string",
+              "value": "{{json_web_token_10vc}}"
+            }
+          ],
+          "type": "bearer"
+        },
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "api",
+            "orders",
+            "1"
+          ],
+          "port": "8085",
+          "protocol": "http",
+          "raw": "http://localhost:8085/api/orders/1"
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GET payments",
+      "request": {
+        "auth": {
+          "bearer": [
+            {
+              "key": "token",
+              "type": "string",
+              "value": "{{json_web_token_10vc}}"
+            }
+          ],
+          "type": "bearer"
+        },
+        "header": [],
+        "method": "GET",
+        "url": {
+          "host": [
+            "localhost"
+          ],
+          "path": [
+            "api",
+            "payments"
+          ],
+          "port": "8085",
+          "protocol": "http",
+          "raw": "http://localhost:8085/api/payments"
+        }
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "json_web_token_0rej",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_10vc",
+      "secret": true
+    }
+  ]
+}

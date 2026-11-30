@@ -38,6 +38,9 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     ) throws ServletException, IOException {
         String path = request.getRequestURI().substring(request.getContextPath().length());
         if ("OPTIONS".equalsIgnoreCase(request.getMethod())
+                || path.contains("/v3/api-docs")
+                || path.startsWith("/swagger-ui")
+                || path.equals("/swagger-ui.html")
                 || path.startsWith("/api/auth/")
                 || ("GET".equalsIgnoreCase(request.getMethod())
                 && (path.equals("/api/products") || path.startsWith("/api/products/")))) {
