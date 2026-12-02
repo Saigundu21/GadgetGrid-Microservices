@@ -70,8 +70,23 @@ class OrderServiceTest {
         when(orderRepository.findByIdAndUserId(5L, "user@example.com")).thenReturn(Optional.of(order));
         when(orderRepository.save(order)).thenReturn(order);
 
-        var response = orderService.updateStatus(5L, "user@example.com", OrderStatus.PAID);
+        var response = orderService.updateStatus(5L, "user@example.com", null, OrderStatus.PAID);
 
         assertEquals(OrderStatus.PAID, response.getStatus());
+    }
+
+    @Test
+    void adminCanReadAndUpdateOrdersAcrossUsers() {
+        Order order = Order.builder()
+                .id(5L).userId("other@example.com").totalAmount(new BigDecimal("39.98"))
+                .status(OrderStatus.PENDING).items(List.of()).build();
+        when(orderRepository.findById(5L)).thenReturn(Optional.of(order));
+        when(orderRepository.save(order)).thenReturn(order);
+
+        var updated = orderService.updateStatus(5L, null, "ADMIN", OrderStatus.PAID);
+        var viewed = orderService.getById(5L, null, "ADMIN");
+
+        assertEquals(OrderStatus.PAID, updated.getStatus());
+        assertEquals("other@example.com", viewed.getUserId());
     }
 }

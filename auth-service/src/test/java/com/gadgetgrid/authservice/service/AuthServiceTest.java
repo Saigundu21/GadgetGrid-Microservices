@@ -5,6 +5,7 @@ import com.gadgetgrid.authservice.dto.AuthResponse;
 import com.gadgetgrid.authservice.dto.LoginRequest;
 import com.gadgetgrid.authservice.dto.RegisterRequest;
 import com.gadgetgrid.authservice.entity.User;
+import com.gadgetgrid.authservice.entity.Role;
 import com.gadgetgrid.authservice.exception.InvalidCredentialsException;
 import com.gadgetgrid.authservice.exception.UserAlreadyExistsException;
 import com.gadgetgrid.authservice.repository.UserRepository;
@@ -62,7 +63,9 @@ class AuthServiceTest {
 
         authService.register(request);
 
-        verify(userRepository).saveAndFlush(any(User.class));
+        org.mockito.ArgumentCaptor<User> userCaptor = org.mockito.ArgumentCaptor.forClass(User.class);
+        verify(userRepository).saveAndFlush(userCaptor.capture());
+        assertEquals(Role.USER, userCaptor.getValue().getRole());
         verify(rabbitTemplate).convertAndSend(
                 eq(RabbitMQConfig.USER_REGISTERED_QUEUE),
                 any(UserRegisteredEvent.class)
@@ -105,14 +108,19 @@ class AuthServiceTest {
         request.setPassword("correct-password");
         User user = new User();
         user.setEmail("user@example.com");
+        user.setUsername("gadget-user");
         user.setPassword("hashed-password");
+        user.setRole(Role.USER);
         when(userRepository.findByEmail("user@example.com")).thenReturn(Optional.of(user));
         when(passwordEncoder.matches(request.getPassword(), user.getPassword())).thenReturn(true);
-        when(jwtProvider.generateToken(user.getEmail())).thenReturn("signed.jwt.token");
+        when(jwtProvider.generateToken(user.getEmail(), user.getRole())).thenReturn("signed.jwt.token");
 
         AuthResponse response = authService.login(request);
 
         assertEquals("signed.jwt.token", response.getJwtToken());
+        assertEquals("USER", response.getRole());
+        assertEquals("user@example.com", response.getEmail());
+        assertEquals("gadget-user", response.getUsername());
     }
 
     @Test

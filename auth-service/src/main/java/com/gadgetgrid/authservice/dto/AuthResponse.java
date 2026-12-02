@@ -6,4 +6,7 @@ import lombok.Data;
 public class AuthResponse {
 
     private final String jwtToken;
+    private final String role;
+    private final String email;
+    private final String username;
 }

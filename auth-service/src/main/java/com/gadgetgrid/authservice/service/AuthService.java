@@ -4,6 +4,7 @@ import com.gadgetgrid.authservice.config.RabbitMQConfig;
 import com.gadgetgrid.authservice.dto.AuthResponse;
 import com.gadgetgrid.authservice.dto.LoginRequest;
 import com.gadgetgrid.authservice.dto.RegisterRequest;
+import com.gadgetgrid.authservice.entity.Role;
 import com.gadgetgrid.authservice.entity.User;
 import com.gadgetgrid.authservice.exception.InvalidCredentialsException;
 import com.gadgetgrid.authservice.exception.UserAlreadyExistsException;
@@ -49,6 +50,7 @@ public class AuthService {
         user.setUsername(request.getUsername().trim());
         user.setEmail(normalizedEmail);
         user.setPassword(passwordEncoder.encode(request.getPassword()));
+        user.setRole(Role.USER);
 
         try {
             userRepository.saveAndFlush(user);
@@ -75,7 +77,12 @@ public class AuthService {
             throw new InvalidCredentialsException("Invalid email or password");
         }
 
-        return new AuthResponse(jwtProvider.generateToken(user.getEmail()));
+        return new AuthResponse(
+                jwtProvider.generateToken(user.getEmail(), user.getRole()),
+                user.getRole().name(),
+                user.getEmail(),
+                user.getUsername()
+        );
     }
 
     private String normalizeEmail(String email) {
