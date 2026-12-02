@@ -43,6 +43,9 @@ public class Product {
     @Column(columnDefinition = "TEXT")
     private String specs;
 
+    @Column(name = "image_url", length = 1000)
+    private String imageUrl;
+
     @Column(nullable = false)
     private BigDecimal price;
 

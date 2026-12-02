@@ -13,6 +13,7 @@ A microservices-based e-commerce backend built with Spring Boot, Spring Cloud, M
 
 | Service | Port | Description |
 | :--- | :--- | :--- |
+| **frontend** | `4200` | Angular web application, served by Nginx with API requests proxied to the gateway |
 | **service-registry** | `8761` | Netflix Eureka Server for service discovery |
 | **api-gateway** | `8085` | Spring Cloud Gateway entry point, JWT/RBAC enforcement, CORS & aggregated Swagger UI |
 | **auth-service** | `8086` | User registration, login, role-bearing JWT generation, default admin seeding, and RabbitMQ events |
@@ -24,6 +25,7 @@ A microservices-based e-commerce backend built with Spring Boot, Spring Cloud, M
 
 ## Tech Stack
 - **Backend:** Java 21, Spring Boot, Spring Security (JWT & RBAC), Spring Data JPA, Spring Cloud Gateway, Netflix Eureka, OpenFeign
+- **Frontend:** Angular 22, Tailwind CSS v4, Nginx
 - **Database & Messaging:** MySQL 8.4, RabbitMQ
 - **API Documentation & Testing:** Swagger / OpenAPI 3 (`springdoc-openapi`), Postman, JUnit 5, Mockito
 - **DevOps & CI:** Docker, Docker Compose, GitHub Actions, Maven
@@ -32,6 +34,7 @@ A microservices-based e-commerce backend built with Spring Boot, Spring Cloud, M
 ```text
 GadgetGrid-Microservices/
 ├── .github/workflows/       # GitHub Actions CI pipeline
+├── frontend/                # Angular 22 + Tailwind CSS v4 web application
 ├── api-gateway/             # Spring Cloud Gateway, RBAC filter, CORS & aggregated Swagger UI
 ├── auth-service/            # Authentication, JWT, AdminDataSeeder & RabbitMQ producer
 ├── product-catalog-service/ # Product catalog & inventory
@@ -71,6 +74,7 @@ Every public signup via `POST /api/auth/register` is automatically assigned the 
    ```bash
    docker compose up --build -d
    ```
+   The frontend starts automatically at `http://localhost:4200`.
 
 3. **Verify all containers are running:**
    ```bash
@@ -79,6 +83,7 @@ Every public signup via `POST /api/auth/register` is automatically assigned the 
 
 4. **Check service registration & dashboards:**
    - **Swagger UI (Aggregated API Docs):** `http://localhost:8085/swagger-ui.html`
+   - **Frontend:** `http://localhost:4200`
    - **Eureka Dashboard:** `http://localhost:8761`
    - **RabbitMQ Management UI:** `http://localhost:15672` (default: `guest` / `guest`)
 
