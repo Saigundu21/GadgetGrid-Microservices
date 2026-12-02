@@ -36,20 +36,32 @@ public class OrderController {
         return orderService.getByUser(userId);
     }
 
+    @GetMapping("/admin/all")
+    public ResponseEntity<List<OrderResponse>> getAllOrders(
+            @RequestHeader(value = "X-User-Role", required = false) String userRole
+    ) {
+        if (!"ADMIN".equalsIgnoreCase(userRole)) {
+            return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+        }
+        return ResponseEntity.ok(orderService.getAll());
+    }
+
     @GetMapping("/{orderId}")
     public OrderResponse getOrder(
-            @RequestHeader("X-User-Id") String userId,
+            @RequestHeader(value = "X-User-Id", required = false) String userId,
+            @RequestHeader(value = "X-User-Role", required = false) String userRole,
             @PathVariable Long orderId
     ) {
-        return orderService.getById(orderId, userId);
+        return orderService.getById(orderId, userId, userRole);
     }
 
     @PatchMapping("/{orderId}/status")
     public OrderResponse updateStatus(
-            @RequestHeader("X-User-Id") String userId,
+            @RequestHeader(value = "X-User-Id", required = false) String userId,
+            @RequestHeader(value = "X-User-Role", required = false) String userRole,
             @PathVariable Long orderId,
             @RequestBody OrderStatus status
     ) {
-        return orderService.updateStatus(orderId, userId, status);
+        return orderService.updateStatus(orderId, userId, userRole, status);
     }
 }

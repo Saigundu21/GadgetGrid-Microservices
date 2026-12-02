@@ -5,12 +5,14 @@ import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
+import com.gadgetgrid.authservice.entity.Role;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import javax.crypto.SecretKey;
 import java.time.Instant;
 import java.util.Date;
+import java.util.Locale;
 
 @Component
 public class JwtProvider {
@@ -29,10 +31,11 @@ public class JwtProvider {
         this.expirationMillis = expirationMillis;
     }
 
-    public String generateToken(String subject) {
+    public String generateToken(String subject, Role role) {
         Instant issuedAt = Instant.now();
         return Jwts.builder()
-                .subject(subject)
+                .subject(subject.trim().toLowerCase(Locale.ROOT))
+                .claim("role", role.name())
                 .issuedAt(Date.from(issuedAt))
                 .expiration(Date.from(issuedAt.plusMillis(expirationMillis)))
                 .signWith(signingKey)
@@ -41,6 +44,10 @@ public class JwtProvider {
 
     public String getSubject(String token) {
         return parseClaims(token).getSubject();
+    }
+
+    public String getRole(String token) {
+        return parseClaims(token).get("role", String.class);
     }
 
     public boolean validateToken(String token) {

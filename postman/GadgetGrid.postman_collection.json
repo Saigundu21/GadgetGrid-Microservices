@@ -1,364 +1,580 @@
 {
-  "auth": {
-    "type": "basic"
-  },
   "info": {
-    "_collection_link": "https://go.postman.co/collection/60647033-1f3c8199-da10-4b3e-a3aa-d8fab5b8b822?source=collection_link",
+    "_collection_link": "https://go.postman.co/collection/60647033-cd0e177c-d703-49fa-81aa-b48b8aec5a76?source=collection_link",
     "_exporter_id": "60647033",
-    "_postman_id": "1f3c8199-da10-4b3e-a3aa-d8fab5b8b822",
-    "name": "Gadgetgrid microservices",
+    "_postman_id": "cd0e177c-d703-49fa-81aa-b48b8aec5a76",
+    "name": "GADGETGRID",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
     {
-      "name": "register",
-      "request": {
-        "body": {
-          "mode": "raw",
-          "options": {
-            "raw": {
-              "language": "json"
+      "item": [
+        {
+          "name": "Admin Login",
+          "request": {
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\r\n    \"email\": \"admin@gadgetgrid.com\",\r\n    \"password\": \"Admin@123\"\r\n}"
+            },
+            "header": [],
+            "method": "POST",
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ],
+              "raw": "{{baseUrl}}/api/auth/login"
             }
           },
-          "raw": "{\r\n    \"username\" : \"jack\",\r\n    \"email\" : \"jack@gadgetgrid.com\",\r\n    \"password\" : \"Password@123\"\r\n}"
+          "response": []
         },
-        "header": [],
-        "method": "POST",
-        "url": {
-          "host": [
-            "localhost"
-          ],
-          "path": [
-            "api",
-            "auth",
-            "register"
-          ],
-          "port": "8085",
-          "protocol": "http",
-          "raw": "http://localhost:8085/api/auth/register"
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Login",
-      "request": {
-        "body": {
-          "mode": "raw",
-          "options": {
-            "raw": {
-              "language": "json"
+        {
+          "name": "Register User",
+          "request": {
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\r\n    \"email\": \"jash@gadgetgrid.com\",\r\n    \"password\": \"Password@123\",\r\n    \"username\": \"jash\"\r\n}"
+            },
+            "header": [],
+            "method": "POST",
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ],
+              "raw": "{{baseUrl}}/api/auth/register"
             }
           },
-          "raw": "{\r\n     \"email\" : \"jack@gadgetgrid.com\",\r\n    \"password\" : \"Password@123\"\r\n}"
+          "response": []
         },
-        "header": [],
-        "method": "POST",
-        "url": {
-          "host": [
-            "localhost"
-          ],
-          "path": [
-            "api",
-            "auth",
-            "login"
-          ],
-          "port": "8085",
-          "protocol": "http",
-          "raw": "http://localhost:8085/api/auth/login"
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "create product",
-      "request": {
-        "auth": {
-          "bearer": [
-            {
-              "key": "token",
-              "type": "string",
-              "value": "{{json_web_token_0rej}}"
-            }
-          ],
-          "type": "bearer"
-        },
-        "body": {
-          "mode": "raw",
-          "options": {
-            "raw": {
-              "language": "json"
+        {
+          "name": "User Login",
+          "request": {
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\r\n    \"email\": \"jash@gadgetgrid.com\",\r\n    \"password\": \"Password@123\"\r\n}"
+            },
+            "header": [],
+            "method": "POST",
+            "url": {
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ],
+              "raw": "{{baseUrl}}/api/auth/login"
             }
           },
-          "raw": "{\r\n   \r\n  \"name\": \"one plus 9R\",\r\n  \"brand\": \"one plus\",\r\n  \"category\": \"Mobile\",\r\n  \"description\": \"Advanced smart phone\",\r\n  \"price\": 25000.00,\r\n  \"stockQuantity\": 12,\r\n  \"specs\": \"12GB RAM, 256GB\" \r\n}"
-        },
-        "header": [],
-        "method": "POST",
-        "url": {
-          "host": [
-            "localhost"
-          ],
-          "path": [
-            "api",
-            "products"
-          ],
-          "port": "8085",
-          "protocol": "http",
-          "raw": "http://localhost:8085/api/products"
+          "response": []
         }
-      },
-      "response": []
+      ],
+      "name": "Auth"
     },
     {
-      "name": "GET products",
-      "request": {
-        "auth": {
-          "bearer": [
-            {
-              "key": "token",
-              "type": "string",
-              "value": "{{vault:auth_secret_11ey}}"
-            }
-          ],
-          "type": "bearer"
-        },
-        "header": [],
-        "method": "GET",
-        "url": {
-          "host": [
-            "localhost"
-          ],
-          "path": [
-            "api",
-            "products"
-          ],
-          "port": "8085",
-          "protocol": "http",
-          "raw": "http://localhost:8085/api/products"
-        }
+      "auth": {
+        "type": "noauth"
       },
-      "response": []
-    },
-    {
-      "name": "Create orders",
-      "request": {
-        "auth": {
-          "bearer": [
-            {
-              "key": "token",
-              "type": "string",
-              "value": "{{json_web_token_10vc}}"
-            }
-          ],
-          "type": "bearer"
-        },
-        "body": {
-          "mode": "raw",
-          "options": {
-            "raw": {
-              "language": "json"
+      "item": [
+        {
+          "name": "Create Product",
+          "request": {
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{vault:json_web_token_056f}}"
+                }
+              ],
+              "type": "bearer"
+            },
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\n  \"name\": \"Samsung TV\",\n  \"brand\": \"Samsung\",\n  \"category\": \"TV\",\n  \"description\": \"A high-performance TV.\",\n  \"price\": 50000,\n  \"stockQuantity\": 10,\n  \"specs\": \"A good one to\"\n}"
+            },
+            "header": [],
+            "method": "POST",
+            "url": {
+              "host": [
+                "{{baseurl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ],
+              "raw": "{{baseurl}}/api/products"
             }
           },
-          "raw": "{\r\n    \"productId\" : 1,\r\n    \"quantity\" : 4\r\n}"
+          "response": []
         },
-        "header": [],
-        "method": "POST",
-        "url": {
-          "host": [
-            "localhost"
-          ],
-          "path": [
-            "api",
-            "cart",
-            "add"
-          ],
-          "port": "8085",
-          "protocol": "http",
-          "raw": "http://localhost:8085/api/cart/add"
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "GET orders",
-      "request": {
-        "auth": {
-          "bearer": [
-            {
-              "key": "token",
-              "type": "string",
-              "value": "{{json_web_token_10vc}}"
-            }
-          ],
-          "type": "bearer"
-        },
-        "header": [],
-        "method": "GET",
-        "url": {
-          "host": [
-            "localhost"
-          ],
-          "path": [
-            "api",
-            "cart"
-          ],
-          "port": "8085",
-          "protocol": "http",
-          "raw": "http://localhost:8085/api/cart"
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Place orders",
-      "request": {
-        "auth": {
-          "bearer": [
-            {
-              "key": "token",
-              "type": "string",
-              "value": "{{json_web_token_10vc}}"
-            }
-          ],
-          "type": "bearer"
-        },
-        "body": {
-          "mode": "raw",
-          "options": {
-            "raw": {
-              "language": "json"
+        {
+          "name": "update product",
+          "request": {
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{adminToken}}"
+                }
+              ],
+              "type": "bearer"
+            },
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\n  \"name\": \"Samsung TV\",\n  \"brand\": \"Samsung\",\n  \"category\": \"TV\",\n  \"description\": \"An updated high-performance TV.\",\n  \"price\": 45000,\n  \"stockQuantity\": 15,\n  \"specs\": \"A good one too\"\n}"
+            },
+            "header": [],
+            "method": "PUT",
+            "url": {
+              "host": [
+                "{{baseurl}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                "{{productId}}"
+              ],
+              "raw": "{{baseurl}}/api/products/{{productId}}"
             }
           },
-          "raw": ""
+          "response": []
         },
-        "header": [],
-        "method": "POST",
-        "url": {
-          "host": [
-            "localhost"
-          ],
-          "path": [
-            "api",
-            "orders",
-            "place"
-          ],
-          "port": "8085",
-          "protocol": "http",
-          "raw": "http://localhost:8085/api/orders/place"
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Process payments",
-      "request": {
-        "auth": {
-          "bearer": [
-            {
-              "key": "token",
-              "type": "string",
-              "value": "{{json_web_token_10vc}}"
-            }
-          ],
-          "type": "bearer"
-        },
-        "body": {
-          "mode": "raw",
-          "options": {
-            "raw": {
-              "language": "json"
+        {
+          "name": "Get All Orders",
+          "request": {
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{adminToken}}"
+                }
+              ],
+              "type": "bearer"
+            },
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{baseurl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "admin",
+                "all"
+              ],
+              "raw": "{{baseurl}}/api/orders/admin/all"
             }
           },
-          "raw": "{\r\n     \"orderId\" : 2,\r\n    \"paymentMethod\" : \"UPI\"\r\n}"
+          "response": []
         },
-        "header": [],
-        "method": "POST",
-        "url": {
-          "host": [
-            "localhost"
-          ],
-          "path": [
-            "api",
-            "payments",
-            "process"
-          ],
-          "port": "8085",
-          "protocol": "http",
-          "raw": "http://localhost:8085/api/payments/process"
+        {
+          "name": "update order status",
+          "request": {
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{adminToken}}"
+                }
+              ],
+              "type": "bearer"
+            },
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "\"CANCELLED\""
+            },
+            "header": [],
+            "method": "PATCH",
+            "url": {
+              "host": [
+                "{{baseurl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "{{orderId}}",
+                "status"
+              ],
+              "raw": "{{baseurl}}/api/orders/{{orderId}}/status"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete product",
+          "request": {
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{adminToken}}"
+                }
+              ],
+              "type": "bearer"
+            },
+            "header": [],
+            "method": "DELETE",
+            "url": {
+              "host": [
+                "{{baseurl}}"
+              ],
+              "path": [
+                "api",
+                "products",
+                "{{productId}}"
+              ],
+              "raw": "{{baseurl}}/api/products/{{productId}}"
+            }
+          },
+          "response": []
         }
-      },
-      "response": []
+      ],
+      "name": "Admin Flow"
     },
     {
-      "name": "Orders placed",
-      "request": {
-        "auth": {
-          "bearer": [
-            {
-              "key": "token",
-              "type": "string",
-              "value": "{{json_web_token_10vc}}"
+      "item": [
+        {
+          "name": "Browse products",
+          "request": {
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{userToken}}"
+                }
+              ],
+              "type": "bearer"
+            },
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{baseurl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ],
+              "raw": "{{baseurl}}/api/products"
             }
-          ],
-          "type": "bearer"
+          },
+          "response": []
         },
-        "header": [],
-        "method": "GET",
-        "url": {
-          "host": [
-            "localhost"
-          ],
-          "path": [
-            "api",
-            "orders",
-            "1"
-          ],
-          "port": "8085",
-          "protocol": "http",
-          "raw": "http://localhost:8085/api/orders/1"
+        {
+          "name": "Add to cart",
+          "request": {
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{userToken}}"
+                }
+              ],
+              "type": "bearer"
+            },
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\n  \"productId\": \"3\",\n  \"quantity\": \"5\"\n}"
+            },
+            "header": [],
+            "method": "POST",
+            "url": {
+              "host": [
+                "{{baseurl}}"
+              ],
+              "path": [
+                "api",
+                "cart",
+                "add"
+              ],
+              "raw": "{{baseurl}}/api/cart/add"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "view cart",
+          "request": {
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{userToken}}"
+                }
+              ],
+              "type": "bearer"
+            },
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{baseurl}}"
+              ],
+              "path": [
+                "api",
+                "cart"
+              ],
+              "raw": "{{baseurl}}/api/cart"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "place order",
+          "request": {
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{userToken}}"
+                }
+              ],
+              "type": "bearer"
+            },
+            "header": [],
+            "method": "POST",
+            "url": {
+              "host": [
+                "{{baseurl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "place"
+              ],
+              "raw": "{{baseurl}}/api/orders/place"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "My orders",
+          "request": {
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{userToken}}"
+                }
+              ],
+              "type": "bearer"
+            },
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{baseurl}}"
+              ],
+              "path": [
+                "api",
+                "orders"
+              ],
+              "raw": "{{baseurl}}/api/orders"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "process payment",
+          "request": {
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{userToken}}"
+                }
+              ],
+              "type": "bearer"
+            },
+            "body": {
+              "mode": "raw",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              },
+              "raw": "{\n  \"orderId\": \"2\",\n  \"paymentMethod\": \"cash\"\n}"
+            },
+            "header": [],
+            "method": "POST",
+            "url": {
+              "host": [
+                "{{baseurl}}"
+              ],
+              "path": [
+                "api",
+                "payments",
+                "process"
+              ],
+              "raw": "{{baseurl}}/api/payments/process"
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "My payment",
+          "request": {
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{userToken}}"
+                }
+              ],
+              "type": "bearer"
+            },
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{baseurl}}"
+              ],
+              "path": [
+                "api",
+                "payments"
+              ],
+              "raw": "{{baseurl}}/api/payments"
+            }
+          },
+          "response": []
         }
-      },
-      "response": []
+      ],
+      "name": "Customer Flow"
     },
     {
-      "name": "GET payments",
-      "request": {
-        "auth": {
-          "bearer": [
-            {
-              "key": "token",
-              "type": "string",
-              "value": "{{json_web_token_10vc}}"
+      "item": [
+        {
+          "name": "user try create product",
+          "request": {
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{userToken}}"
+                }
+              ],
+              "type": "bearer"
+            },
+            "header": [],
+            "method": "POST",
+            "url": {
+              "host": [
+                "{{baseurl}}"
+              ],
+              "path": [
+                "api",
+                "products"
+              ],
+              "raw": "{{baseurl}}/api/products"
             }
-          ],
-          "type": "bearer"
+          },
+          "response": []
         },
-        "header": [],
-        "method": "GET",
-        "url": {
-          "host": [
-            "localhost"
-          ],
-          "path": [
-            "api",
-            "payments"
-          ],
-          "port": "8085",
-          "protocol": "http",
-          "raw": "http://localhost:8085/api/payments"
+        {
+          "name": "user try get all orders",
+          "request": {
+            "auth": {
+              "bearer": [
+                {
+                  "key": "token",
+                  "type": "string",
+                  "value": "{{userToken}}"
+                }
+              ],
+              "type": "bearer"
+            },
+            "header": [],
+            "method": "GET",
+            "url": {
+              "host": [
+                "{{baseurl}}"
+              ],
+              "path": [
+                "api",
+                "orders",
+                "admin",
+                "all"
+              ],
+              "raw": "{{baseurl}}/api/orders/admin/all"
+            }
+          },
+          "response": []
         }
-      },
-      "response": []
+      ],
+      "name": "RBAC Negative tests"
     }
   ],
   "variable": [
     {
-      "key": "json_web_token_0rej",
-      "secret": true
+      "key": "productId",
+      "value": ""
     },
     {
-      "key": "json_web_token_10vc",
-      "secret": true
+      "key": "orderId",
+      "value": ""
+    },
+    {
+      "key": "baseurl",
+      "value": ""
     }
   ]
 }

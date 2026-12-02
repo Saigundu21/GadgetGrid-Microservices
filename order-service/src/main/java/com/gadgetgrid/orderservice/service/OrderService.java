@@ -64,18 +64,29 @@ public class OrderService {
     }
 
     @Transactional(readOnly = true)
-    public OrderResponse getById(Long orderId, String userId) {
-        return toResponse(findOrder(orderId, userId));
+    public List<OrderResponse> getAll() {
+        return orderRepository.findAll().stream()
+                .map(OrderService::toResponse)
+                .toList();
+    }
+
+    @Transactional(readOnly = true)
+    public OrderResponse getById(Long orderId, String userId, String userRole) {
+        return toResponse(findOrder(orderId, userId, userRole));
     }
 
     @Transactional
-    public OrderResponse updateStatus(Long orderId, String userId, OrderStatus status) {
-        Order order = findOrder(orderId, userId);
+    public OrderResponse updateStatus(Long orderId, String userId, String userRole, OrderStatus status) {
+        Order order = findOrder(orderId, userId, userRole);
         order.setStatus(status);
         return toResponse(orderRepository.save(order));
     }
 
-    private Order findOrder(Long orderId, String userId) {
+    private Order findOrder(Long orderId, String userId, String userRole) {
+        if ("ADMIN".equalsIgnoreCase(userRole)) {
+            return orderRepository.findById(orderId)
+                    .orElseThrow(() -> new OrderNotFoundException("Order " + orderId + " was not found"));
+        }
         return orderRepository.findByIdAndUserId(orderId, userId)
                 .orElseThrow(() -> new OrderNotFoundException("Order " + orderId + " was not found"));
     }
