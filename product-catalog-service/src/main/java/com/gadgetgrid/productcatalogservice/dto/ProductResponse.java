@@ -16,6 +16,7 @@ public class ProductResponse {
     private String category;
     private String description;
     private String specs;
+    private String imageUrl;
     private BigDecimal price;
     private Integer stockQuantity;
     private LocalDateTime createdAt;

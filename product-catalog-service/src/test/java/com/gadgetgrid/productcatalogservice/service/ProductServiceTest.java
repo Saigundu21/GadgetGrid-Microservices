@@ -7,6 +7,7 @@ import com.gadgetgrid.productcatalogservice.exception.ProductNotFoundException;
 import com.gadgetgrid.productcatalogservice.repository.ProductRepository;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -15,6 +16,7 @@ import java.math.BigDecimal;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.verify;
@@ -42,8 +44,26 @@ class ProductServiceTest {
 
         assertEquals(1L, response.getId());
         assertEquals("Phone", response.getName());
+        assertEquals("https://images.example.com/phone.jpg", response.getImageUrl());
         assertEquals(new BigDecimal("499.99"), response.getPrice());
-        verify(productRepository).save(any(Product.class));
+        ArgumentCaptor<Product> savedProduct = ArgumentCaptor.forClass(Product.class);
+        verify(productRepository).save(savedProduct.capture());
+        assertEquals("https://images.example.com/phone.jpg", savedProduct.getValue().getImageUrl());
+    }
+
+    @Test
+    void createProductAcceptsMissingImageUrl() {
+        ProductRequest request = request();
+        request.setImageUrl(null);
+        when(productRepository.save(any(Product.class))).thenAnswer(invocation -> {
+            Product product = invocation.getArgument(0);
+            product.setId(1L);
+            return product;
+        });
+
+        ProductResponse response = productService.createProduct(request);
+
+        assertNull(response.getImageUrl());
     }
 
     @Test
@@ -55,6 +75,7 @@ class ProductServiceTest {
 
         assertEquals(1L, response.getId());
         assertEquals("Phone", response.getName());
+        assertEquals("https://images.example.com/phone.jpg", response.getImageUrl());
     }
 
     @Test
@@ -69,12 +90,29 @@ class ProductServiceTest {
         Product existing = product();
         ProductRequest request = request();
         request.setName("Updated Phone");
+        request.setImageUrl("https://images.example.com/updated-phone.jpg");
         when(productRepository.findById(1L)).thenReturn(Optional.of(existing));
         when(productRepository.save(existing)).thenReturn(existing);
 
         ProductResponse response = productService.updateProduct(1L, request);
 
         assertEquals("Updated Phone", response.getName());
+        assertEquals("https://images.example.com/updated-phone.jpg", response.getImageUrl());
+        assertEquals("https://images.example.com/updated-phone.jpg", existing.getImageUrl());
+        verify(productRepository).save(existing);
+    }
+
+    @Test
+    void updateProductClearsImageWhenRequestOmitsIt() {
+        Product existing = product();
+        ProductRequest request = request();
+        request.setImageUrl(null);
+        when(productRepository.findById(1L)).thenReturn(Optional.of(existing));
+        when(productRepository.save(existing)).thenReturn(existing);
+
+        ProductResponse response = productService.updateProduct(1L, request);
+
+        assertNull(response.getImageUrl());
         verify(productRepository).save(existing);
     }
 
@@ -102,6 +140,7 @@ class ProductServiceTest {
         request.setCategory("Electronics");
         request.setDescription("A smartphone");
         request.setSpecs("128 GB");
+        request.setImageUrl("https://images.example.com/phone.jpg");
         request.setPrice(new BigDecimal("499.99"));
         request.setStockQuantity(10);
         return request;
@@ -115,6 +154,7 @@ class ProductServiceTest {
                 .category("Electronics")
                 .description("A smartphone")
                 .specs("128 GB")
+                .imageUrl("https://images.example.com/phone.jpg")
                 .price(new BigDecimal("499.99"))
                 .stockQuantity(10)
                 .build();

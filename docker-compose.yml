@@ -134,6 +134,16 @@ services:
     networks:
       - gadgetgrid-net
 
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "4200:80"
+    depends_on:
+      - api-gateway
+    networks:
+      - gadgetgrid-net
+
 volumes:
   mysql_data:
 
